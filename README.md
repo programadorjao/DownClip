@@ -44,6 +44,21 @@ Inicie o servidor:
 ```bash
 python manage.py runserver
 ```
+## Configuração do ambiente
+
+Crie um arquivo chamado `.env` na raiz do projeto, junto do `manage.py`.
+
+Adicione as seguintes variáveis:
+
+```env
+SECRET_KEY=sua-chave-secreta
+DEBUG=True
+ALLOWED_HOSTS=127.0.0.1,localhost
+```
+
+Substitua `sua-chave-secreta` por uma chave secreta Django válida.
+
+O arquivo `.env` não deve ser enviado ao GitHub.
 
 ## Documentação
 
