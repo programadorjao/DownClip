@@ -1,23 +1,15 @@
+
 from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularSwaggerView,
 )
 from django.contrib import admin
 from django.urls import path, include
-from django.http import JsonResponse
+from django.shortcuts import render
 
 
 def home(request):
-    return JsonResponse({
-        "project": "DownClip API",
-        "version": "v1",
-        "message": "API funcionando!",
-        "endpoints": {
-            "platforms": "/api/v1/platforms/",
-            "videos": "/api/v1/videos/",
-            "downloads": "/api/v1/downloads/",
-        }
-    })
+    return render(request, "api/index.html")
 
 
 urlpatterns = [

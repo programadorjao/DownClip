@@ -13,6 +13,18 @@ from .serializers import (
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import cache_page
 
+import os
+import tempfile
+from urllib.parse import urlparse
+
+import yt_dlp
+
+from django.http import FileResponse
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework import status
+
 @method_decorator(cache_page(60), name="list")
 class PlatformViewSet(viewsets.ModelViewSet):
 
@@ -60,3 +72,92 @@ class UserCreateView(generics.CreateAPIView):
     serializer_class = UserSerializer
 
     permission_classes = [AllowAny]
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def download_video(request):
+    url = request.data.get("url", "").strip()
+
+    if not url:
+        return Response(
+            {"error": "Informe o link do vídeo."},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    parsed_url = urlparse(url)
+    hostname = (parsed_url.hostname or "").lower()
+
+    allowed_domains = [
+        "tiktok.com",
+        "instagram.com",
+    ]
+
+    if parsed_url.scheme not in ["http", "https"]:
+        return Response(
+            {"error": "Link inválido."},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    if not any(
+        hostname == domain or hostname.endswith("." + domain)
+        for domain in allowed_domains
+    ):
+        return Response(
+            {"error": "Apenas links do TikTok e Instagram são aceitos."},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    temp_dir = tempfile.mkdtemp()
+
+    options = {
+        "format": "best[ext=mp4]/best",
+        "outtmpl": os.path.join(temp_dir, "%(id)s.%(ext)s"),
+        "noplaylist": True,
+        "quiet": True,
+        "no_warnings": True,
+        "socket_timeout": 20,
+        "max_filesize": 100 * 1024 * 1024,
+    }
+
+    try:
+        with yt_dlp.YoutubeDL(options) as downloader:
+            info = downloader.extract_info(url, download=True)
+            file_path = downloader.prepare_filename(info)
+
+        if not os.path.exists(file_path):
+            files = os.listdir(temp_dir)
+
+            if not files:
+                raise FileNotFoundError("Vídeo não encontrado.")
+
+            file_path = os.path.join(temp_dir, files[0])
+
+        response = FileResponse(
+            open(file_path, "rb"),
+            as_attachment=True,
+            filename=os.path.basename(file_path)
+        )
+
+        response._resource_closers.append(
+            lambda: __import__("shutil").rmtree(
+                temp_dir,
+                ignore_errors=True
+            )
+        )
+
+        return response
+
+    except Exception:
+        import shutil
+        shutil.rmtree(temp_dir, ignore_errors=True)
+
+        return Response(
+            {
+                "error": (
+                    "Não foi possível baixar este vídeo. "
+                    "Verifique se o link é público e válido."
+                )
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )

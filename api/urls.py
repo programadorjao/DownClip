@@ -4,7 +4,7 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView
 )
 
-from .views import UserCreateView
+from .views import UserCreateView, download_video
 from rest_framework.routers import DefaultRouter
 from .views import (
     PlatformViewSet,
@@ -40,6 +40,11 @@ urlpatterns = [
     name="register"
     ),
 
+    path(
+    "download-video/",
+    download_video,
+    name="download-video"
+    ),
     path(
         "token/",
         TokenObtainPairView.as_view(),
