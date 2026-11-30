@@ -41,6 +41,78 @@
             color: #aaa;
             font-size: 14px;
         }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .register-toggle {
+            background: transparent;
+            color: #a78bfa;
+            border: 1px solid #7c4dff;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-toggle:hover {
+            background: #1b1530;
+        }
+
+        .register-panel {
+            display: none;
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 25px;
+            background: #15151c;
+            border: 1px solid #292932;
+            border-radius: 15px;
+            text-align: left;
+        }
+
+        .register-panel h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .register-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .register-form input {
+            width: 100%;
+            background: #0b0b0f;
+            border: 1px solid #292932;
+            border-radius: 10px;
+            padding: 14px;
+            color: white;
+            font-size: 15px;
+        }
+
+        .register-form button {
+            background: #7c4dff;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-form button:hover {
+            background: #6d3ee8;
+        }
+
+        .register-message {
+            margin-top: 15px;
+            text-align: center;
+            min-height: 20px;
+            color: #a78bfa;
+        }
 
         main {
             max-width: 850px;
@@ -153,6 +225,14 @@
         }
 
         @media (max-width: 600px) {
+            .header-actions {
+                gap: 10px;
+            }
+
+            .register-toggle {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
             header {
                 padding: 20px;
             }
@@ -181,6 +261,67 @@
                 font-size: 12px;
             }
         }
+
+        #historyPanel {
+            width: 100%;
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 25px;
+            background: #171321;
+            border: 1px solid #35284b;
+            border-radius: 16px;
+            color: #ffffff;
+            box-sizing: border-box;
+        }
+
+        #historyPanel h2 {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        #historyList {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .history-item {
+            padding: 18px;
+            background: #211a30;
+            border: 1px solid #3a2c50;
+            border-radius: 12px;
+        }
+
+        .history-item h3 {
+            margin: 0 0 12px;
+            font-size: 16px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .history-item p {
+            margin: 7px 0;
+            color: #c7bdd8;
+            font-size: 14px;
+        }
+
+        .history-item a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #c084fc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .history-item a:hover {
+            text-decoration: underline;
+        }
+
+        #historyMessage {
+            color: #c7bdd8;
+            margin-bottom: 15px;
+        }
+
     </style>
 </head>
 
@@ -188,8 +329,101 @@
 
     <header>
         <div class="logo">Down<span>Clip</span></div>
-        <div class="status">Download de vídeos</div>
+
+        <div class="header-actions">
+            <div class="status" id="userStatus">Download de vídeos</div>
+
+            <button id="historyToggle" style="display: none;">
+                Meu histórico
+            </button>
+
+            <button
+                type="button"
+                class="register-toggle"
+                id="logoutButton"
+                style="display: none;"
+            >
+                Sair
+            </button>
+
+            <button
+                type="button"
+                class="register-toggle"
+                id="loginToggle"
+            >
+                Entrar
+            </button>
+
+            <button
+                type="button"
+                class="register-toggle"
+                id="registerToggle"
+            >
+                Criar conta
+            </button>
+        </div>
     </header>
+    <section class="register-panel" id="registerPanel">
+        <h2>Criar sua conta</h2>
+
+        <form class="register-form" id="registerForm">
+            <input
+                type="text"
+                id="registerUsername"
+                placeholder="Nome de usuário"
+                required
+            >
+
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="E-mail"
+                required
+            >
+
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="Senha"
+                required
+            >
+
+            <button type="submit">Cadastrar</button>
+        </form>
+
+        <div class="register-message" id="registerMessage"></div>
+    </section>
+    <section class="register-panel" id="loginPanel">
+        <h2>Entrar na sua conta</h2>
+
+        <form class="register-form" id="loginForm">
+            <input
+                type="text"
+                id="loginUsername"
+                placeholder="Nome de usuário"
+                required
+            >
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Senha"
+                required
+            >
+
+            <button type="submit">Entrar</button>
+        </form>
+
+        <div class="register-message" id="loginMessage"></div>
+    </section>
+
+    <div id="historyPanel" style="display: none;">
+        <h2>Meu histórico de downloads</h2>
+
+        <p id="historyMessage"></p>
+
+        <div id="historyList"></div>
+    </div>
 
     <main>
         <div class="tag">SIMPLES • RÁPIDO • GRATUITO</div>
@@ -230,12 +464,16 @@
         DownClip API — Projeto acadêmico
     </footer>
 
-    
-    
+
+
     <script>
         const form = document.getElementById("downloadForm");
         const input = document.getElementById("videoUrl");
         const message = document.getElementById("message");
+        const historyToggle = document.getElementById("historyToggle");
+        const historyPanel = document.getElementById("historyPanel");
+        const historyList = document.getElementById("historyList");
+        const historyMessage = document.getElementById("historyMessage");
 
         form.addEventListener("submit", async function(event) {
             event.preventDefault();
@@ -252,9 +490,16 @@
             try {
                 const response = await fetch("/api/v1/download-video/", {
                     method: "POST",
+
                     headers: {
-                        "Content-Type": "application/json"
+                        "Content-Type": "application/json",
+                        ...(sessionStorage.getItem("accessToken")
+                            ? {
+                                "Authorization": "Bearer " + sessionStorage.getItem("accessToken")
+                            }
+                            : {})
                     },
+
                     body: JSON.stringify({ url: url })
                 });
 
@@ -288,6 +533,229 @@
                 message.textContent = "Erro ao conectar com o servidor.";
             }
         });
+                const registerToggle = document.getElementById("registerToggle");
+        const registerPanel = document.getElementById("registerPanel");
+        const registerForm = document.getElementById("registerForm");
+        const registerMessage = document.getElementById("registerMessage");
+
+        registerToggle.addEventListener("click", function() {
+            if (registerPanel.style.display === "block") {
+                registerPanel.style.display = "none";
+            } else {
+                registerPanel.style.display = "block";
+                loginPanel.style.display = "none";
+            }
+        });
+
+        registerForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById("registerUsername").value.trim();
+            const email = document.getElementById("registerEmail").value.trim();
+            const password = document.getElementById("registerPassword").value;
+
+            registerMessage.textContent = "Criando sua conta...";
+
+            try {
+                const response = await fetch("/api/v1/register/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        ...(sessionStorage.getItem("accessToken")
+                            ? {
+                                "Authorization": "Bearer " + sessionStorage.getItem("accessToken")
+                            }
+                            : {})
+                    },
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    registerMessage.textContent =
+                        "Conta criada com sucesso! Agora você pode fazer login.";
+
+                    registerForm.reset();
+                } else {
+                    const errors = Object.values(data).flat();
+
+                    registerMessage.textContent =
+                        errors.join(" ") || "Não foi possível criar a conta.";
+                }
+
+            } catch (error) {
+                registerMessage.textContent =
+                    "Erro ao conectar com o servidor.";
+            }
+        });
+                const loginToggle = document.getElementById("loginToggle");
+        const loginPanel = document.getElementById("loginPanel");
+        const loginForm = document.getElementById("loginForm");
+        const loginMessage = document.getElementById("loginMessage");
+
+        loginToggle.addEventListener("click", function() {
+            if (loginPanel.style.display === "block") {
+                loginPanel.style.display = "none";
+            } else {
+                loginPanel.style.display = "block";
+                registerPanel.style.display = "none";
+            }
+        });
+
+        loginForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById("loginUsername").value.trim();
+            const password = document.getElementById("loginPassword").value;
+
+            loginMessage.textContent = "Verificando seus dados...";
+
+            try {
+                const response = await fetch("/api/v1/token/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    sessionStorage.setItem("accessToken", data.access);
+                    sessionStorage.setItem("refreshToken", data.refresh);
+
+                    console.log(
+                        "Token recebido:",
+                        Boolean(data.access)
+                    );
+
+                    console.log(
+                        "Token salvo:",
+                        Boolean(sessionStorage.getItem("accessToken"))
+                    );
+
+                    updateAuthUI();
+
+                    loginMessage.textContent =
+                        "Login realizado com sucesso!";
+
+                    loginForm.reset();
+                } else {
+                    loginMessage.textContent =
+                        "Usuário ou senha inválidos.";
+                }
+
+            } catch (error) {
+                loginMessage.textContent =
+                    "Erro ao conectar com o servidor.";
+            }
+        });
+                const userStatus = document.getElementById("userStatus");
+        const logoutButton = document.getElementById("logoutButton");
+
+        function updateAuthUI() {
+            const accessToken = sessionStorage.getItem("accessToken");
+
+
+            if (accessToken) {
+                userStatus.textContent = "Você está conectado";
+                historyToggle.style.display = "inline-block";
+
+                loginToggle.style.display = "none";
+                registerToggle.style.display = "none";
+                logoutButton.style.display = "inline-block";
+
+                loginPanel.style.display = "none";
+                registerPanel.style.display = "none";
+            } else {
+                userStatus.textContent = "Download de vídeos";
+                historyToggle.style.display = "none";
+                historyPanel.style.display = "none";
+                historyList.innerHTML = "";
+                historyMessage.textContent = "";
+
+                loginToggle.style.display = "inline-block";
+                registerToggle.style.display = "inline-block";
+                logoutButton.style.display = "none";
+            }
+        }
+
+        logoutButton.addEventListener("click", function() {
+            sessionStorage.removeItem("accessToken");
+            sessionStorage.removeItem("refreshToken");
+
+            updateAuthUI();
+        });
+
+        updateAuthUI();
+
+        async function loadHistory() {
+
+
+            historyMessage.textContent = "Carregando histórico...";
+            historyList.innerHTML = "";
+
+            try {
+                const response = await fetch("/api/v1/downloads/", {
+                    headers: {
+                        "Authorization": "Bearer " + sessionStorage.getItem("accessToken")
+                    }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    historyMessage.textContent = "Não foi possível carregar o histórico.";
+                    return;
+                }
+
+                const downloads = data.results || data;
+
+                if (downloads.length === 0) {
+                    historyMessage.textContent = "Você ainda não fez downloads.";
+                    return;
+                }
+
+                historyMessage.textContent = "";
+
+                downloads.forEach(function(download) {
+                    const item = document.createElement("div");
+                    item.className = "history-item";
+
+                    item.innerHTML = `
+                        <h3>${download.video_info.title}</h3>
+                        <p>Plataforma: ${download.video_info.platform}</p>
+                        <p>Status: ${download.status}</p>
+                        <p>Data: ${new Date(download.created_at).toLocaleString("pt-BR")}</p>
+                        <a href="${download.video_info.original_url}" target="_blank">
+                            Ver vídeo original
+                        </a>
+                    `;
+
+                    historyList.appendChild(item);
+                });
+
+            } catch (error) {
+                historyMessage.textContent = "Erro ao carregar o histórico.";
+            }
+        }
+
+
+        historyToggle.addEventListener("click", function() {
+            if (historyPanel.style.display === "block") {
+                historyPanel.style.display = "none";
+            } else {
+                historyPanel.style.display = "block";
+                loadHistory();
+            }
+        });
+
+
+
     </script>
 
 

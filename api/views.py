@@ -133,6 +133,38 @@ def download_video(request):
 
             file_path = os.path.join(temp_dir, files[0])
 
+
+        if request.user.is_authenticated:
+            if "tiktok.com" in hostname:
+                platform_name = "TikTok"
+                platform_url = "https://www.tiktok.com/"
+            else:
+                platform_name = "Instagram"
+                platform_url = "https://www.instagram.com/"
+
+            platform, created = Platform.objects.get_or_create(
+                name=platform_name,
+                defaults={
+                    "base_url": platform_url,
+                    "description": f"Plataforma {platform_name}"
+                }
+            )
+
+            video, created = Video.objects.get_or_create(
+                user=request.user,
+                original_url=url,
+                defaults={
+                    "title": info.get("title") or info.get("id") or "Vídeo",
+                    "platform": platform
+                }
+            )
+
+            DownloadRequest.objects.create(
+                user=request.user,
+                video=video,
+                status="completed"
+            )
+
         response = FileResponse(
             open(file_path, "rb"),
             as_attachment=True,

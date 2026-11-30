@@ -31,12 +31,24 @@ class VideoSerializer(serializers.ModelSerializer):
 
 
 class DownloadRequestSerializer(
+
     serializers.ModelSerializer
 ):
+    video_info = serializers.SerializerMethodField()
 
     class Meta:
         model = DownloadRequest
-        fields = "__all__"
+        fields = [
+            "id",
+            "created_at",
+            "updated_at",
+            "is_deleted",
+            "status",
+            "file_url",
+            "user",
+            "video",
+            "video_info",
+        ]
         read_only_fields = [
             "id",
             "user",
@@ -44,7 +56,12 @@ class DownloadRequestSerializer(
             "updated_at",
             "is_deleted"
         ]
-
+    def get_video_info(self, obj):
+        return {
+            "title": obj.video.title,
+            "original_url": obj.video.original_url,
+            "platform": obj.video.platform.name,
+        }
     def validate_video(self, video):
         user = self.context["request"].user
 
